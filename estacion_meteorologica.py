@@ -28,3 +28,27 @@ DESCRIPCION_TIEMPO = {
     80:"Chubascos",
     95:"Tormenta",
 }
+
+#normalizacion y consulta a la api
+
+def normaliza_ciudades(texto, ciudades_existentes):
+    """
+    limpia una cadena con nombres separados por comas y devuelve nuevas ciudades
+
+    entrada: cadena de texto introducida por el usuario y una lista de ciudades ya existentes
+
+    salida: lista de nombres nuevos en minusculas, sin espacios y sin duplicados"""
+
+    existentes_minusculas = []
+    for ciudad in ciudades_existentes:
+        existentes_minusculas.append(ciudad.strip().lower())
+
+    nuevas_limpias = []
+    trozos = texto.split(",")
+
+    for trozo in trozos:
+        limpio = trozo.strip().lower()
+        if limpio != "" and limpio not in existentes_minusculas and limpio not in nuevas_limpias:
+            nuevas_limpias.append(limpio)
+            
+        return nuevas_limpias
