@@ -52,3 +52,23 @@ def normaliza_ciudades(texto, ciudades_existentes):
             nuevas_limpias.append(limpio)
             
         return nuevas_limpias
+    
+def buscar_ciudad (nombre):
+    """busca una ciudad en el servicio de openmeteo
+    
+    entrada: nombre de la ciudad a buscar
+    devuelve:diccionario con coincidencias o none si no hay resultados"""
+    
+    parametros = {"name": nombre, "count": 1, "language": "es"}
+    
+    try:
+        respuesta = requests.get(URL_GEOCODING, params=parametros, timeout=10)
+    except requests.exceptions.RequestException:
+        return None
+    
+    datos = respuesta.json()
+    resultados = datos.get("results")
+    
+    if not resultados:
+        return None
+    return resultados[0]
