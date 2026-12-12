@@ -72,6 +72,7 @@ def buscar_ciudad (nombre):
     if not resultados:
         return None
     return resultados[0]
+
 def descargar_prevision(latitud, longitud):
     """
     descarga la prevision de open meteo
@@ -99,4 +100,20 @@ def descargar_prevision(latitud, longitud):
         return None
 
     return datos
-    
+
+#transformacion a ficha propia
+
+def formatear_fecha(fecha_iso):
+    """
+    convierte una fecha en formato ISO a formato dd/mm/yyyy
+
+    entrada: fecha en formato ISO
+    salida: fecha en formato dd/mm/yyyy"""
+    partes = fecha_iso.split("-")
+    if len(partes) != 3:
+        return fecha_iso
+    anio = partes[0]
+    mes = partes[1]
+    dia = partes[2]
+    return dia + "/" + mes + "/" + anio
+       
