@@ -152,3 +152,23 @@ def construir_ficha(ciudad, prevision):
         "dias": dias,
     }
     return ficha
+
+#funciones de calculo y analisis sobre fichas
+
+def temperatura_media(ficha):
+    """calcula la media semanal de las temperaturas medias diarias
+    entrada: ficha de ciudad
+    
+    salida: temperatura media 
+    """
+    dias = ficha["dias"]
+    if len(dias) == 0:
+        return 0.0
+
+    suma_medias = 0.0
+    for dia in dias:
+        media_dia = (dia["tmax"] + dia["tmin"]) / 2
+        suma_medias += media_dia
+
+    return round(suma_medias / len(dias), 1)
+    
