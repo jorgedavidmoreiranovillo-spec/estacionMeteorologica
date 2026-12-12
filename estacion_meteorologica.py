@@ -72,3 +72,31 @@ def buscar_ciudad (nombre):
     if not resultados:
         return None
     return resultados[0]
+def descargar_prevision(latitud, longitud):
+    """
+    descarga la prevision de open meteo
+    
+    entrada: latitud y longitud de la ciudad
+    salida: directorio JSON de la respuesta o none si hay error"""
+    parametros = {
+        "latitude": latitud,
+        "longitude": longitud,
+        "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum",
+        "timezone": "auto",
+        "forecast_days": DIAS_PREVISION,
+    }
+
+    try:
+        respuesta = requests.get(URL_PREVISION, params=parametros, timeout=10)
+    except requests.exceptions.RequestException:
+        return None
+
+    if respuesta.status_code != 200:
+        return None
+
+    datos = respuesta.json()
+    if "daily" not in datos:
+        return None
+
+    return datos
+    
