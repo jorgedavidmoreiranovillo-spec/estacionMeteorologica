@@ -117,3 +117,38 @@ def formatear_fecha(fecha_iso):
     dia = partes[2]
     return dia + "/" + mes + "/" + anio
        
+def construir_ficha(ciudad, prevision):
+    """construye una ficha de datos meteorológicos para una ciudad específica
+    entrada: diccionario devuelto por buscar_ciudad y diccionario devuelto por descargar_prevision
+    
+    salida: ficha con la información de la ciudad y la previsión diaria"""
+    lat_redondeada = round(ciudad["latitude"], 2)
+    lon_redondeada = round(ciudad["longitude"], 2)
+
+    daily = prevision["daily"]
+    fechas = daily["time"]
+    codigos = daily["weather_code"]
+    maximas = daily["temperature_2m_max"]
+    minimas = daily["temperature_2m_min"]
+    lluvias = daily["precipitation_sum"]
+
+    dias = []
+    for i in range(len(fechas)):
+        codigo = codigos[i]
+        registro_dia = {
+            "fecha": formatear_fecha(fechas[i]),
+            "tmax": maximas[i],
+            "tmin": minimas[i],
+            "lluvia": lluvias[i],
+            "tiempo": DESCRIPCION_TIEMPO.get(codigo, "Sin descripción"),
+        }
+        dias.append(registro_dia)
+
+    ficha = {
+        "nombre": ciudad["name"],
+        "pais": ciudad.get("country", "Desconocido"),
+        "region": ciudad.get("admin1", ""),
+        "coordenadas": (lat_redondeada, lon_redondeada),
+        "dias": dias,
+    }
+    return ficha
