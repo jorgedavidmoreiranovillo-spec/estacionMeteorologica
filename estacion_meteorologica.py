@@ -237,3 +237,14 @@ def agrupar_por_tiempo(ficha):
         agrupacion[descripcion].append(fecha)
 
     return agrupacion
+
+def clave_temperatura_media(ficha):
+    return temperatura_media(ficha)
+
+def ranking(ciudades):
+    """devuelve una lista de fichas ordenada de mayor a menor temp media
+    
+    entrada: lista original de fichas
+    
+    salida: nueva lista ordenada sin modificar la original"""
+    return sorted(ciudades, key=clave_temperatura_media, reverse=True)
