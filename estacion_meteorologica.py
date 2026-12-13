@@ -202,3 +202,22 @@ def lluvia_total(ficha):
         acumulado += dia["lluvia"]
 
     return round(acumulado, 1)
+
+def dia_mas_lluvioso(ficha):
+    """idenifica el dia de mayor preciitacion registrada
+    entrada: ficha de una ciudad
+    
+    salida:tupla (fecha, lluvia_mm)"""
+    dias = ficha["dias"]
+    if len(dias) == 0:
+        return (None, 0.0)
+
+    mejor_fecha = dias[0]["fecha"]
+    mayor_lluvia = dias[0]["lluvia"]
+
+    for dia in dias:
+        if dia["lluvia"] > mayor_lluvia:
+            mayor_lluvia = dia["lluvia"]
+            mejor_fecha = dia["fecha"]
+
+    return (mejor_fecha, mayor_lluvia)
