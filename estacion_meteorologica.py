@@ -191,3 +191,14 @@ def extremos_semana(ficha):
             maxima_semana = dia["tmax"]
 
     return (minima_semana, maxima_semana)
+
+def lluvia_total(ficha):
+    """suma la precipitacion acumulada durante toda la semana
+    entrada: ficha de la ciudad
+    
+    salida: lluvia total en mm """
+    acumulado = 0.0
+    for dia in ficha["dias"]:
+        acumulado += dia["lluvia"]
+
+    return round(acumulado, 1)
