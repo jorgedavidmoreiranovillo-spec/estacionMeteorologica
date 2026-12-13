@@ -221,3 +221,19 @@ def dia_mas_lluvioso(ficha):
             mejor_fecha = dia["fecha"]
 
     return (mejor_fecha, mayor_lluvia)
+
+def agrupar_por_tiempo(ficha):
+    """agrupa las fechas de la semana segun la descripcion del tiempo
+    
+    entrada: ficha de una ciudad
+    
+    salida: diccionario{descripcion: fechas}"""
+    agrupacion = {}
+    for dia in ficha["dias"]:
+        descripcion = dia["tiempo"]
+        fecha = dia["fecha"]
+        if descripcion not in agrupacion:
+            agrupacion[descripcion] = []
+        agrupacion[descripcion].append(fecha)
+
+    return agrupacion
