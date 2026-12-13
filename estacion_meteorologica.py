@@ -171,4 +171,23 @@ def temperatura_media(ficha):
         suma_medias += media_dia
 
     return round(suma_medias / len(dias), 1)
+
+def extremos_semana(ficha):
+    """obtiene la temp min y max de la semana
+    entrada: ficha de una ciudad
     
+    salida:tupla (minima, maxima)"""
+    dias = ficha["dias"]
+    if len(dias) == 0:
+        return (None, None)
+
+    minima_semana = dias[0]["tmin"]
+    maxima_semana = dias[0]["tmax"]
+
+    for dia in dias:
+        if dia["tmin"] < minima_semana:
+            minima_semana = dia["tmin"]
+        if dia["tmax"] > maxima_semana:
+            maxima_semana = dia["tmax"]
+
+    return (minima_semana, maxima_semana)
