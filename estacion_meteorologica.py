@@ -248,3 +248,21 @@ def ranking(ciudades):
     
     salida: nueva lista ordenada sin modificar la original"""
     return sorted(ciudades, key=clave_temperatura_media, reverse=True)
+
+def buscar_dias(ficha, texto):
+    """solicita fragmento por teclado y busca coincidencias en la descripcion
+    
+    entrada: ficha de referencia y mensaje mostrado al pedir el texto por teclado
+    
+    salida: tupla (hay_resultados, lista_de_dias_coincidentes)"""
+    
+    fragmento = input(texto).strip().lower()
+    coincidencias = []
+
+    if fragmento != "":
+        for dia in ficha["dias"]:
+            if fragmento in dia["tiempo"].lower():
+                coincidencias.append(dia)
+
+    hay_resultados = len(coincidencias) > 0
+    return (hay_resultados, coincidencias)
