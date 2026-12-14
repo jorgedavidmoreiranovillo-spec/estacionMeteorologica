@@ -365,3 +365,42 @@ def grafico_detalle(ficha):
     nombre_archivo = "detalle_" + nombre.lower().replace(" ", "_") + ".png"
     plt.savefig(nombre_archivo)
     
+#informe por consola y programa principal
+
+def mostrar_informe(ciudades, no_encontradas):
+    """imprime el informe completo por consola y ejecuta la busqueda de dias
+    
+    entrada: fichas obtenidas correctamente y nombres de ciudades sin datos disponibles
+    
+    salida: ranking ordenado de ciudades"""
+    for nombre_fallido in no_encontradas:
+        print("AVISO: no se ha podido obtener la previsión de '" + nombre_fallido + "'")
+
+    if len(ciudades) == 0:
+        print("ERROR: no se ha podido obtener ninguna ciudad para generar el informe.")
+        return []
+
+    ordenadas = ranking(ciudades)
+
+    print("\nRanking por temperatura media de la semana")
+    posicion = 1
+    for ficha in ordenadas:
+        media = temperatura_media(ficha)
+        min_sem, max_sem = extremos_semana(ficha)
+        lluvia_sem = lluvia_total(ficha)
+
+        col_cabecera = (str(posicion) + ". " + ficha["nombre"]).ljust(28)
+        col_media = ("media " + str(media) + " °C").ljust(16)
+        col_min = ("mín " + str(min_sem)).ljust(11)
+        col_max = ("máx " + str(max_sem)).ljust(11)
+        col_lluvia = ("lluvia " + str(lluvia_sem) + " mm")
+
+        print(col_cabecera + col_media + col_min + col_max + col_lluvia)
+        posicion += 1
+
+    lider = ordenadas[0]
+    hay_dias, dias_encontrados = buscar_dias(
+        lider,
+        "\nintroduce un fragmento de descripción del tiempo para buscar en " + lider["nombre"] + ": ",
+    )
+    
