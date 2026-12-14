@@ -310,3 +310,58 @@ def grafico_comparativo(ciudades):
     plt.tight_layout()
     plt.savefig("comparativa.png")
     
+def grafico_detalle(ficha):
+    """genera y guarda el grafico de temps y lluvia para la ciudad lider
+    
+    entrada: ficha de la ciudad que encabezael ranking
+    
+    salida: none"""
+    fechas_cortas = []
+    tmax_valores = []
+    tmin_valores = []
+    lluvia_valores = []
+
+    for dia in ficha["dias"]:
+        fechas_cortas.append(dia["fecha"][:5])
+        tmax_valores.append(dia["tmax"])
+        tmin_valores.append(dia["tmin"])
+        lluvia_valores.append(dia["lluvia"])
+
+    latitud, longitud = ficha["coordenadas"]
+    nombre = ficha["nombre"]
+    region = ficha["region"]
+    pais = ficha["pais"]
+
+    if region != "":
+        ubicacion = nombre + " (" + region + ", " + pais + ")"
+    else:
+        ubicacion = nombre + " (" + pais + ")"
+
+    titulo = ubicacion + " · " + str(latitud) + ", " + str(longitud)
+
+    fig, ax_temp = plt.subplots(figsize=(9, 5))
+    linea_max, = ax_temp.plot(fechas_cortas, tmax_valores, color="red", marker="o", label="Máxima")
+    linea_min, = ax_temp.plot(fechas_cortas, tmin_valores, color="blue", marker="o", label="Mínima")
+    ax_temp.set_ylabel("Temperatura (°C)")
+    ax_temp.set_xlabel("Fecha")
+
+    ax_lluvia = ax_temp.twinx()
+    barras_lluvia = ax_lluvia.bar(
+        fechas_cortas,
+        lluvia_valores,
+        color="deepskyblue",
+        alpha=0.35,
+        label="Lluvia (mm)",
+    )
+    ax_lluvia.set_ylabel("Lluvia (mm)")
+
+    manejadores = [linea_max, linea_min, barras_lluvia]
+    etiquetas = ["Máxima", "Mínima", "Lluvia (mm)"]
+    ax_temp.legend(manejadores, etiquetas, loc="best")
+
+    plt.title(titulo)
+    plt.tight_layout()
+
+    nombre_archivo = "detalle_" + nombre.lower().replace(" ", "_") + ".png"
+    plt.savefig(nombre_archivo)
+    
