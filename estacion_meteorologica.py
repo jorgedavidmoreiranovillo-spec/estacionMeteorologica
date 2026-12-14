@@ -423,3 +423,34 @@ def mostrar_informe(ciudades, no_encontradas):
             ciudad_mas_lluviosa = ficha
 
     fecha_lluvia_max, mm_lluvia_max = dia_mas_lluvioso(ciudad_mas_lluviosa)
+
+    print("\nResumen final")
+    print("Obtenidas: " + str(len(ordenadas)) + " | No encontradas: " + str(no_encontradas))
+    print(
+        "Más cálida: "
+        + mas_calida["nombre"]
+        + " ("
+        + str(temperatura_media(mas_calida))
+        + " °C) | Más fría: "
+        + mas_fria["nombre"]
+        + " ("
+        + str(temperatura_media(mas_fria))
+        + " °C)"
+    )
+    print(
+        "Más lluviosa: "
+        + ciudad_mas_lluviosa["nombre"]
+        + " ("
+        + str(mayor_lluvia_semanal)
+        + " mm) | Día más lluvioso: "
+        + str(fecha_lluvia_max)
+        + " ("
+        + str(mm_lluvia_max)
+        + " mm)"
+    )
+
+    grupos = agrupar_por_tiempo(lider)
+    for descripcion, lista_fechas in grupos.items():
+        print(descripcion + ": " + ", ".join(lista_fechas))
+
+    return ordenadas
