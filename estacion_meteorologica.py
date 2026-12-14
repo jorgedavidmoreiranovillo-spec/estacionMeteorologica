@@ -266,3 +266,20 @@ def buscar_dias(ficha, texto):
 
     hay_resultados = len(coincidencias) > 0
     return (hay_resultados, coincidencias)
+
+#visualizacion con matplotlib
+
+def color_temperatura(temperatura):
+    """devuelve un color de matplotlib segun el valor de temperatura
+    entrada: temp en º celsius
+    
+    salida: nombre del color para matplotlib"""
+    if temperatura >= 30:
+        return "red"
+    elif temperatura >= 20:
+        return "orange"
+    elif temperatura >= 10:
+        return "green"
+    else:
+        return "deepskyblue"
+    
