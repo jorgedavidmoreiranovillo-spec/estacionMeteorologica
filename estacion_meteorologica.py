@@ -404,3 +404,22 @@ def mostrar_informe(ciudades, no_encontradas):
         "\nintroduce un fragmento de descripción del tiempo para buscar en " + lider["nombre"] + ": ",
     )
     
+    if hay_dias:
+        print("Días encontrados en " + lider["nombre"] + " (" + str(len(dias_encontrados)) + "):")
+        for dia_hallado in dias_encontrados:
+            print(" - " + dia_hallado["fecha"] + ": " + dia_hallado["tiempo"])
+    else:
+        print("AVISO: no se han encontrado días con ese criterio en " + lider["nombre"] + ".")
+
+    mas_calida = ordenadas[0]
+    mas_fria = ordenadas[-1]
+
+    ciudad_mas_lluviosa = ordenadas[0]
+    mayor_lluvia_semanal = lluvia_total(ciudad_mas_lluviosa)
+    for ficha in ordenadas[1:]:
+        lluvia_ficha = lluvia_total(ficha)
+        if lluvia_ficha > mayor_lluvia_semanal:
+            mayor_lluvia_semanal = lluvia_ficha
+            ciudad_mas_lluviosa = ficha
+
+    fecha_lluvia_max, mm_lluvia_max = dia_mas_lluvioso(ciudad_mas_lluviosa)
