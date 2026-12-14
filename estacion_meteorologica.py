@@ -283,3 +283,30 @@ def color_temperatura(temperatura):
     else:
         return "deepskyblue"
     
+def grafico_comparativo(ciudades):
+    """genera y guarda el grafico de barras de temp media por ciudad
+    
+    entrada: lista de fichas de ciudades
+    
+    salida: none
+    """
+    ordenadas = ranking(ciudades)
+    nombres = []
+    medias = []
+    colores = []
+
+    for ficha in ordenadas:
+        media = temperatura_media(ficha)
+        nombres.append(ficha["nombre"])
+        medias.append(media)
+        colores.append(color_temperatura(media))
+
+    plt.figure(figsize=(9, 5))
+    plt.bar(nombres, medias, color=colores)
+    plt.title("Temperatura media de la semana por ciudad")
+    plt.ylabel("Temperatura media (°C)")
+    plt.xlabel("Ciudad")
+    plt.xticks(rotation=20)
+    plt.tight_layout()
+    plt.savefig("comparativa.png")
+    
