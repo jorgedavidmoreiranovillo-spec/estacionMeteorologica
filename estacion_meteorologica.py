@@ -454,3 +454,50 @@ def mostrar_informe(ciudades, no_encontradas):
         print(descripcion + ": " + ", ".join(lista_fechas))
 
     return ordenadas
+
+def main():
+    """gestiona la lectura de ciudades, consulta a la API, informe y graficos"""
+    
+    lista_consulta = []
+    for ciudad_base in CIUDADES_INICIALES:
+        if len(lista_consulta) < MAX_CIUDADES:
+            lista_consulta.append(ciudad_base)
+
+    entrada_extra = input("Introduce ciudades adicionales separadas por comas (o deja vacío): ")
+    
+    adicionales = normalizar_ciudades(entrada_extra, lista_consulta)
+
+    for ciudad_nueva in adicionales:
+        if len(lista_consulta) < MAX_CIUDADES:
+            lista_consulta.append(ciudad_nueva)
+
+    ciudades = []
+    no_encontradas = []
+
+    for nombre_ciudad in lista_consulta:
+        datos_ciudad = buscar_ciudad(nombre_ciudad)
+        if datos_ciudad is None:
+            no_encontradas.append(nombre_ciudad)
+            continue
+
+        datos_prevision = descargar_prevision(
+            datos_ciudad["latitude"],
+            datos_ciudad["longitude"],
+        )
+        if datos_prevision is None:
+            no_encontradas.append(nombre_ciudad)
+            continue
+
+        ficha = construir_ficha(datos_ciudad, datos_prevision)
+        ciudades.append(ficha)
+
+    ordenadas = mostrar_informe(ciudades, no_encontradas)
+
+    if len(ordenadas) > 0:
+        grafico_comparativo(ordenadas)
+        grafico_detalle(ordenadas[0])
+        plt.show()
+
+
+if __name__ == "__main__":
+    main()
